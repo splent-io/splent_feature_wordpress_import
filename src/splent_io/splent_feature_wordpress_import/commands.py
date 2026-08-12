@@ -79,9 +79,7 @@ def posts(base_url, file_path, drafts_file, update, no_rewrite_inline, limit, dr
     cfg_base = current_app.config.get("WP_IMPORT_BASE_URL", "")
     api_base = base_url or (None if (file_path or drafts_file) else cfg_base)
     if not file_path and not drafts_file and not api_base:
-        raise click.UsageError(
-            "Give --base-url (or set WP_IMPORT_BASE_URL) or --file."
-        )
+        raise click.UsageError("Give --base-url (or set WP_IMPORT_BASE_URL) or --file.")
 
     service = WordpressImportService()
     rewrite = not no_rewrite_inline

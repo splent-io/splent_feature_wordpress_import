@@ -16,7 +16,9 @@ import os
 
 
 def inject_config(app):
-    app.config.update({
-        # The WordPress site imports default to when no --base-url is given.
-        "WP_IMPORT_BASE_URL": os.getenv("WP_IMPORT_BASE_URL", ""),
-    })
+    app.config.update(
+        {
+            # The WordPress site imports default to when no --base-url is given.
+            "WP_IMPORT_BASE_URL": os.getenv("WP_IMPORT_BASE_URL", ""),
+        }
+    )

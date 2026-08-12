@@ -48,9 +48,7 @@ def test_parse_date():
 
 def test_strip_block_comments():
     content = (
-        '<!-- wp:paragraph {"align":"left"} -->\n'
-        "<p>Hello</p>\n"
-        "<!-- /wp:paragraph -->"
+        '<!-- wp:paragraph {"align":"left"} -->\n<p>Hello</p>\n<!-- /wp:paragraph -->'
     )
     assert strip_block_comments(content) == "<p>Hello</p>"
 
