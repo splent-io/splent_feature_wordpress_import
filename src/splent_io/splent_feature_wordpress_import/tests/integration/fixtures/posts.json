@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Six Contributions &amp; a Keynote",
+    "slug": "six-contributions-and-a-keynote",
+    "date": "2026-07-17T09:45:57",
+    "content_html": "<!-- wp:paragraph -->\n<p>Great news. <img src=\"https://old.site/wp-content/uploads/2026/07/inline.jpg\" srcset=\"https://old.site/wp-content/uploads/2026/07/inline-300x200.jpg 300w\" sizes=\"(max-width: 300px) 100vw\"> See <a href=\"https://old.site/2026/06/01/previous-post/\">the previous post</a> and <a href=\"https://example.org/paper.pdf\">the paper</a>.</p>\n<!-- /wp:paragraph -->",
+    "excerpt_html": "<p>Great news about our contributions [&hellip;]</p>\n",
+    "categories": ["News"],
+    "featured_image_url": "https://old.site/wp-content/uploads/2026/07/cover.jpg",
+    "status": "publish",
+    "link": "https://old.site/2026/07/17/six-contributions-and-a-keynote/"
+  },
+  {
+    "title": "A Minimal Post",
+    "content_html": "<p>Just a body.</p>"
+  },
+  {
+    "title": "Seminar Announcement",
+    "slug": "seminar-announcement",
+    "status": "draft",
+    "date_modified": "2026-06-13T08:04:13",
+    "content_html": "<p>The session will be led by a guest speaker.</p>"
+  }
+]
