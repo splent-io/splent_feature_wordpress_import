@@ -11,6 +11,7 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
+    "splent_framework>=1.30.0",
     "requests>=2.31",
 ]
 
@@ -54,3 +55,6 @@ routes    = false
 
 [tool.splent.config]
 WP_IMPORT_BASE_URL = ""
+
+[tool.splent.config_schema]
+WP_IMPORT_BASE_URL = { type = "url", bind = "deploy", help = "The WordPress site an import reads when no --base-url is given. Empty asks for --base-url or --file." }
