@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_wordpress_import"
-version = "0.1.0"
+version = "0.2.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -32,7 +32,7 @@ archetype = "service"
 
 [tool.splent.contract.provides]
 routes     = []
-blueprints = []
+blueprints = ["wordpress_import_bp"]
 models     = []
 commands   = ["posts"]
 hooks      = []
@@ -40,6 +40,9 @@ services   = ["WordpressImportService"]
 signals    = []
 translations = []
 docker     = []
+
+[tool.splent.contract.provides.commands_help]
+posts = { usage = "[OPTIONS]", help = "Import a WordPress site's posts into the post and media features." }
 
 [tool.splent.contract.requires]
 features = ["media", "post"]
@@ -51,7 +54,7 @@ services  = ["WordpressImportService"]
 templates = []
 models    = []
 hooks     = []
-routes    = false
+routes    = true
 
 [tool.splent.config]
 WP_IMPORT_BASE_URL = ""
