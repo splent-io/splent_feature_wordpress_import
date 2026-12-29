@@ -67,6 +67,7 @@ from urllib.parse import urlparse
 
 from splent_io.splent_feature_media.services import MediaService
 from splent_io.splent_feature_post.models import Category, Post
+from splent_framework.dates import utcnow
 from splent_framework.db import db
 
 logger = logging.getLogger(__name__)
@@ -462,7 +463,7 @@ class WordpressImportService:
                         excerpt=excerpt,
                         content=content,
                         featured_image=featured_image,
-                        published_at=published_at or datetime.utcnow(),
+                        published_at=published_at or utcnow(),
                         status=status,
                         comment_status="open",
                         categories=categories,

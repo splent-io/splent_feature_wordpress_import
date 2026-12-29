@@ -8,7 +8,3 @@ wordpress_import_bp = create_blueprint(__name__)
 
 def init_feature(app):
     register_service(app, "WordpressImportService", WordpressImportService)
-
-
-def inject_context_vars(app):
-    return {}
