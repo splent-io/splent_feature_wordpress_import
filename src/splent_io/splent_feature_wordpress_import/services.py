@@ -67,6 +67,7 @@ from urllib.parse import urlparse
 
 from splent_io.splent_feature_media.services import MediaService
 from splent_io.splent_feature_post.models import Category, Post
+from splent_io.splent_feature_post.services import PostService
 from splent_framework.dates import utcnow
 from splent_framework.db import db
 
@@ -208,6 +209,7 @@ class WordpressImportService:
 
     def __init__(self):
         self.media = MediaService()
+        self.posts = PostService()
         self._category_names = {}
         self._categories_loaded = False
         self._media_urls = {}
@@ -409,7 +411,7 @@ class WordpressImportService:
         slug = post.get("slug") or slugify(title)
 
         try:
-            existing = Post.query.filter_by(slug=slug).first()
+            existing = self.posts.get_by_slug(slug)
             if existing and not update:
                 stats["skipped"] += 1
                 logger.info("Skipped %s (already imported)", slug)
@@ -488,7 +490,7 @@ class WordpressImportService:
             if not name:
                 continue
             slug = slugify(name)
-            category = Category.query.filter_by(slug=slug).first()
+            category = self.posts.get_category_by_slug(slug)
             if category is None:
                 category = Category(name=name, slug=slug)
                 db.session.add(category)
